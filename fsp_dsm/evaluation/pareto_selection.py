@@ -112,9 +112,9 @@ def select_configuration_pareto(
         raise ValueError(f"cases DataFrame is missing required columns: {sorted(missing)}")
 
     summaries: list[pd.DataFrame] = []
-    rng = np.random.default_rng(seed)
 
     for (site, angle), stratum in cases.groupby([site_col, angle_col], sort=True, observed=True):
+        rng = np.random.default_rng(seed)
         seq_means = (
             stratum.groupby([seq_col, *config_columns], dropna=False, observed=True)[[rmse_col, w3r_col]]
             .mean()

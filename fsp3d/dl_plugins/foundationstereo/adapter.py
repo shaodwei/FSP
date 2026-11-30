@@ -33,6 +33,7 @@ class Adapter:
         self.device = torch.device("cuda:0")
         self.model = None
         self.valid_iters = 16
+        self.right_epipolar_shift_px = 0
 
     def load(self):
         os.environ.setdefault("XFORMERS_DISABLED", "1")
@@ -55,8 +56,9 @@ class Adapter:
         cfg["mixed_precision"] = True
         cfg["low_memory"] = True
         self.valid_iters = int(deployment["valid_iters"])
-        self.min_disp = 0.0
-        self.max_disp = float(cfg.max_disp)
+        self.right_epipolar_shift_px = int(deployment.get("right_epipolar_shift_px", 0))
+        self.min_disp = -float(self.right_epipolar_shift_px)
+        self.max_disp = float(cfg.max_disp) - float(self.right_epipolar_shift_px)
         self.model = FoundationStereo(cfg)
         try:
             checkpoint = torch.load(
@@ -82,6 +84,12 @@ class Adapter:
 
         left, right = (item.to(self.device, non_blocking=True) for item in prepared)
         height, width = left.shape[-2:]
+        shift = self.right_epipolar_shift_px
+        if shift > 0:
+            shifted = torch.empty_like(right)
+            shifted[..., :, :shift] = right[..., :, :1]
+            shifted[..., :, shift:] = right[..., :, :-shift]
+            right = shifted
         padder = InputPadder(left.shape, divis_by=32, force_square=False)
         left, right = padder.pad(left, right)
         with torch.amp.autocast("cuda", dtype=torch.float16):
@@ -89,4 +97,6 @@ class Adapter:
                 left, right, iters=self.valid_iters, test_mode=True,
                 low_memory=True)
         disparity = padder.unpad(disparity.float())
+        if shift > 0:
+            disparity = disparity - float(shift)
         return disparity.detach().cpu().numpy().reshape(height, width)

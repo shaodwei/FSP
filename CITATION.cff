@@ -32,7 +32,7 @@ authors:
     affiliation: "Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University"
 preferred-citation:
   type: article
-  title: "Optimizing stereo matching for forest surface elevation retrieval from various forest and sensor configurations using 3D radiative transfer modeling"
+  title: "Optimizing stereo matching for forest surface elevation retrieval using 3D radiative transfer modeling"
   journal: "Remote Sensing of Environment"
   year: 2026
   authors:

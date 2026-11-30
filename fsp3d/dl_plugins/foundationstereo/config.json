@@ -6,6 +6,7 @@
   "official_config": "weights/cfg.yaml",
   "vit_size": "vits",
   "valid_iters": 16,
+  "right_epipolar_shift_px": 0,
   "mixed_precision": true,
   "low_memory": true,
   "xformers_disabled": true,

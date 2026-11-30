@@ -11,7 +11,7 @@
 3. **`fsp_dsm/` (Stage 3 — Strip DSM & Evaluation):** Overlapping geographic tiling, seam-free core-only 1 m UTM mosaicking (`NaN`-preserving), and unified canopy accuracy–coverage evaluation (**RMSE** + **W3R** + **2,000-sequence bootstrap Pareto selector**).
 
 > **Accompanying Paper:**
-> Shaodong Wei, Weiwei Tan, Cailin Zhou, and Tiangang Yin* (2026). *Optimizing stereo matching for forest surface elevation retrieval from various forest and sensor configurations using 3D radiative transfer modeling.* **Remote Sensing of Environment**.
+> Shaodong Wei, Weiwei Tan, Cailin Zhou, and Tiangang Yin* (2026). *Optimizing stereo matching for forest surface elevation retrieval using 3D radiative transfer modeling.* **Remote Sensing of Environment**.
 
 ---
 
@@ -128,12 +128,12 @@ Both the **DART Forest Stereo Benchmark Dataset** and the **Deep Learning Stereo
 <!-- BENCHMARK_GOOGLE_DRIVE_URL_END -->
 
 ### 1. DART Forest Stereo Benchmark Dataset
-- **784 epipolar-rectified 0.5 m stereo pairs** across `GPNA` (open-canopy ponderosa pine) and `SERC` (closed-canopy deciduous) $\times$ 49 solar illumination sequences $\times$ 8 pairs per sequence (`10°`, `20°`, `30°`, `40°` convergence angles).
-- Pixel-aligned **reference disparity maps**, rectification curve transforms, RPC camera models, and airborne-lidar **1 m reference DSM, DTM, and CHM** GeoTIFFs.
+- **All 1,470 original multi-view DART images** (`49` solar sequences $\times$ `15` views [`0°`, `±5°`, …, `±35°`] per forest from Yin et al., 2023b, with embedded RPCs).
+- **784 epipolar-rectified 0.5 m stereo pairs and pixel-aligned reference disparity maps (`disp_ref.tif` + visibility masks)** derived from the **7 views (`0°`, `±10°`, `±20°`, `±30°` $\rightarrow$ 8 along-track pairs per sequence across `10°`, `20°`, `30°`, `40°` convergence angles)** evaluated in the paper, together with rectification transforms, RPCs, and airborne-lidar **1 m reference DSM, DTM, and CHM** GeoTIFFs.
 - *External data note:* G-LiHT lidar is available from the [NASA G-LiHT Portal](https://glihtdata.gsfc.nasa.gov/); commercial WorldView-1/3 Stereo OR2A pairs (`1020010065A61B00`/`1020010061095E00` and `1040010078091300`/`104001007A399500`) can be licensed from Apollo Mapping / Maxar.
 
 ### 2. Deep Learning Stereo Matcher Checkpoints (`model_weights/`)
-Download `<model>/weights/model.pt` from Google Drive and place into `fsp3d/dl_plugins/<model>/weights/model.pt` (`fsp3d` automatically verifies the SHA-256 digest in `plugin.json` before inference):
+Download `<model>/weights/model.pt` from Google Drive and place into `fsp3d/dl_plugins/<model>/weights/model.pt` (`fsp3d` automatically verifies the SHA-256 digest in `plugin.json` before inference). For `foundationstereo`, also place the official `cfg.yaml` in `weights/cfg.yaml`, clone NVlabs `FoundationStereo` (`6e8806816b53`) into `vendor/FoundationStereo` (or set `FOUNDATIONSTEREO_ROOT`), and set `"right_epipolar_shift_px": 64` in `config.json` (with `"vit_size": "vits"` or `"vitl"`) for terrain-centered WorldView strips:
 
 | Plugin | Architecture | Checkpoint Source | Expected SHA-256 |
 |---|---|---|---|
@@ -155,7 +155,7 @@ FSP couples directly with [**FoScenes**](https://foscenes.3msi.net/) ([www.3msi.
 
 ```bibtex
 @article{wei2026fsp,
-  title   = {Optimizing stereo matching for forest surface elevation retrieval from various forest and sensor configurations using 3D radiative transfer modeling},
+  title   = {Optimizing stereo matching for forest surface elevation retrieval using 3D radiative transfer modeling},
   author  = {Wei, Shaodong and Tan, Weiwei and Zhou, Cailin and Yin, Tiangang},
   journal = {Remote Sensing of Environment},
   year    = {2026}
