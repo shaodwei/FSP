@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "psmnet-us3d-gray",
+  "version": "2026.08.14",
+  "adapter": "adapter.py:Adapter",
+  "checkpoint": "weights/model.pt",
+  "checkpoint_sha256": "3be272b2989bc5582c7e70f20db63212bd28a4634678a440aa92770e94fe12c3",
+  "config": "config.json",
+  "conda_env": "psmnet",
+  "metadata": {
+    "architecture": "PSMNet-stackhourglass-native-pan-signed",
+    "input": "single-band float32",
+    "disparity": "x_left_minus_x_right",
+    "training_lifecycle": "checkpoint_and_locked_test_valid; completion.json_missing_from_source_archive",
+    "default_tile_core": 0,
+    "default_tile_context": 160,
+    "tiling_note": "Full-frame inference was validated on a 12 GB RTX 4070 Ti; --tile-core 384 remains a low-memory fallback."
+  }
+}

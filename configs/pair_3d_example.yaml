@@ -1,0 +1,45 @@
+# Stage 2 (`fsp 3d`): Pairwise epipolar rectification + stereo matching + RPC triangulation -> 1 m DSM
+# Uses the frozen SERC 40 deg Rank-1 SGM/MGM8 setting (NCC, W=5, P1=16, P2=256).
+root: ..
+
+regions:
+  - id: serc_pair
+    site: SERC
+    views:
+      - {id: view_a, angle_deg: -10, image: data/SERC/view_a.tif, rpc: data/SERC/view_a_RPC.txt}
+      - {id: view_b, angle_deg: 30,  image: data/SERC/view_b.tif, rpc: data/SERC/view_b_RPC.txt}
+
+pairing:
+  max_convergence_angle_deg: 45
+
+match:
+  backend: mgm                  # Set `backend: dl` and `cases: [{model: hmsm}]` for deep learning plugins
+  base:
+    measure: ncc
+    window: 5
+    P1: 16
+    P2: 256
+    directions: 8
+    TSGM: 2
+    TSGM_ITER: 1
+    TSGM_FIX_OVERCOUNT: 1
+    subpixel: vfit
+    prefilter: none
+    truncDist: 64
+    MEDIAN: 0
+    TESTLRRL: 1
+    TESTLRRL_TAU: 2
+    disparity_min: -128
+    disparity_max: 128
+    input_format: float32
+    stereo_tile_profile: balanced
+
+runtime:
+  threads: 16
+  workers: 2
+  resolution_m: 1.0
+
+outputs:
+  disparity: false
+  point_cloud: false
+  reuse_epipolar: true

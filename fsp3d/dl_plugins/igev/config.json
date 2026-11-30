@@ -1,0 +1,70 @@
+{
+  "experiment": "igev_us3d_pan1_native_signed128_scratch_2xa6000",
+  "seed": 20260813,
+  "data": {
+    "expected_counts": {"train": 3325, "val": 461, "test": 506},
+    "image_shape": [1024, 1024],
+    "image_dtype": "uint16",
+    "source_channels": 1,
+    "model_channels": 1,
+    "channel_adaptation": "none_native_single_band",
+    "disparity_definition": "x_left_minus_x_right",
+    "original_range": {"minimum_inclusive": -128, "maximum_exclusive": 128},
+    "invalid_value": -999.0,
+    "normalization": {"mode": "per_image_percentile_uint8", "lower": 1.0, "upper": 99.0},
+    "training_crop": null,
+    "training_resolution": [1024, 1024],
+    "augmentation": {"probability": 0.25, "strength": 0.5}
+  },
+  "model": {
+    "architecture": "IGEV-Stereo-native-pan-signed",
+    "input_channels": 1,
+    "signed_range_adapter": "native_signed_geometry_volume_no_image_shift",
+    "network_target": "d_network_equals_d_us3d",
+    "min_disp": -128,
+    "max_disp": 128,
+    "disparity_hypotheses": 256,
+    "hidden_dims": [128, 128, 128],
+    "corr_levels": 2,
+    "corr_radius": 4,
+    "n_downsample": 2,
+    "n_gru_layers": 3,
+    "train_iters": 12,
+    "valid_iters": 16,
+    "mixed_precision": true,
+    "precision_dtype": "float16"
+  },
+  "training": {
+    "initialization": "random_scratch_only",
+    "pretrained_weights": "forbidden",
+    "batch_size_per_gpu": 1,
+    "gradient_accumulation": 1,
+    "effective_batch_size_two_gpus": 2,
+    "workers_per_gpu": 4,
+    "epochs": 80,
+    "validation_every_epochs": 2,
+    "optimizer": "AdamW",
+    "peak_learning_rate": 0.0002,
+    "weight_decay": 0.00001,
+    "one_cycle_pct_start": 0.05,
+    "sequence_loss_gamma": 0.9,
+    "gradient_clip_norm": 1.0,
+    "early_stop_validation_checks": 10,
+    "early_stop_min_delta_px": 0.002,
+    "amp": true,
+    "amp_initial_scale": 1024.0,
+    "tf32": true,
+    "sync_batch_norm": true,
+    "freeze_batch_norm": false
+  },
+  "hardware": {
+    "required_gpu_count": 2,
+    "target": "NVIDIA_RTX_A6000_48GB",
+    "launcher": "torchrun_DDP_NCCL",
+    "cuda_visible_devices_default": "0,1"
+  },
+  "selection": {
+    "checkpoint": "lowest_full_validation_EPE",
+    "test_split_locked_until_selection": true
+  }
+}

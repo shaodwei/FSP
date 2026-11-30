@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "hmsmnet-us3d-gray",
+  "version": "2026.08.09",
+  "adapter": "adapter.py:Adapter",
+  "checkpoint": "weights/model.pt",
+  "checkpoint_sha256": "abc726a1bdebbf4b42299939e452186e8087ff43e6de8bd374957896696d5818",
+  "config": "config.yaml",
+  "conda_env": "hmsm-pytorch",
+  "metadata": {
+    "architecture": "HMSMNet",
+    "input": "single-band float32",
+    "disparity": "x_left_minus_x_right",
+    "training_lifecycle": "complete",
+    "default_tile_core": 0,
+    "default_tile_context": 160
+  }
+}

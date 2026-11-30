@@ -1,0 +1,51 @@
+# Stage 3 (`fsp dsm`): Overlapping geographic tiling -> per-tile FSP-3D -> seam-free core-only 1 m UTM DSM
+product: FSP-DSM
+root: ..
+output: runs/serc_strip_dsm
+failure_policy: preserve_nan
+
+engine:
+  interface: fsp3d_run_v1
+  minimum_version: 1.2.0
+  root: .
+  command: [python, -m, fsp3d]
+  env: {PYTHONPATH: "{engine_root}"}
+  match:
+    backend: mgm
+    base:
+      measure: ncc
+      window: 5
+      P1: 16
+      P2: 256
+      directions: 8
+      TSGM: 2
+      TSGM_ITER: 1
+      TSGM_FIX_OVERCOUNT: 1
+      subpixel: vfit
+      prefilter: none
+      truncDist: 64
+      MEDIAN: 0
+      TESTLRRL: 1
+      TESTLRRL_TAU: 2
+      disparity_min: -128
+      disparity_max: 128
+      input_format: float32
+      stereo_tile_profile: balanced
+  runtime: {threads: 16, workers: 2}
+  outputs: {disparity: false, point_cloud: false, reuse_epipolar: true}
+  input_sampling: {match_padding_pixels: 0}
+
+mosaic:
+  resolution_m: 1.0
+
+scenes:
+  - id: serc_worldview_strip
+    site: SERC
+    views:
+      - {id: view_a, angle_deg: -11.5, source_image: data/worldview/view_a.tif, source_rpc: data/worldview/view_a_RPC.txt}
+      - {id: view_b, angle_deg: 26.7,  source_image: data/worldview/view_b.tif, source_rpc: data/worldview/view_b_RPC.txt}
+    pairs:
+      - views: [view_a, view_b]
+        crop:
+          mode: existing
+          directory: data/prepared_tiles/serc_worldview_strip/view_a__view_b

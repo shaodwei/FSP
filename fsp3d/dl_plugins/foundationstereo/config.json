@@ -1,0 +1,13 @@
+{
+  "source_repository": "https://github.com/NVlabs/FoundationStereo.git",
+  "source_commit": "6e8806816b533e4d13ddbb95ffa907b797060a62",
+  "checkpoint_variant": "11-33-40",
+  "checkpoint_description": "official ViT-small architecture; mirrored byte-identical weight",
+  "official_config": "weights/cfg.yaml",
+  "vit_size": "vits",
+  "valid_iters": 16,
+  "mixed_precision": true,
+  "low_memory": true,
+  "xformers_disabled": true,
+  "license_scope": "research/non-commercial"
+}

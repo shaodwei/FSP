@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "gmstereo-us3d-gray",
+  "version": "2026.08.14",
+  "adapter": "adapter.py:Adapter",
+  "checkpoint": "weights/model.pt",
+  "checkpoint_sha256": "87ae3844416a5df3e6006dd2ad4e4b212256fe8b951e122b43643d3fa7ca14cf",
+  "config": "config.json",
+  "conda_env": "gmstereo",
+  "metadata": {
+    "architecture": "GMStereo-UniMatch-native-pan-signed",
+    "input": "single-band float32",
+    "disparity": "x_left_minus_x_right",
+    "training_lifecycle": "complete",
+    "default_tile_core": 0,
+    "default_tile_context": 160
+  }
+}

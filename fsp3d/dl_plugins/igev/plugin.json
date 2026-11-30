@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "name": "igev-stereo-us3d-gray",
+  "version": "2026.08.13",
+  "adapter": "adapter.py:Adapter",
+  "checkpoint": "weights/model.pt",
+  "checkpoint_sha256": "1c0a5eb5654468c52a84505ee8b7565f9facab4576c19fda4932d266763384b3",
+  "config": "config.json",
+  "conda_env": "igev-stereo",
+  "metadata": {
+    "architecture": "IGEV-Stereo-native-pan-signed",
+    "input": "single-band float32",
+    "disparity": "x_left_minus_x_right",
+    "training_lifecycle": "complete",
+    "default_tile_core": 0,
+    "default_tile_context": 160
+  }
+}

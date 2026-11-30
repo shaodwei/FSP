@@ -1,0 +1,36 @@
+model:
+  weights: weights/HMSMNet_GaoFen7_official.pt
+  min_disp: -112
+  max_disp: 16
+  image_channels: 1
+input:
+  disparity_convention: x_left_minus_x_right
+  disp_min: -112.0
+  disp_max: 16.0
+  resize_scale: 1.0
+normalization:
+  mode: independent_percentile_to_minus1_plus1
+  lower_percentile: 1.0
+  upper_percentile: 99.0
+tiling:
+  enabled: true
+  tile_size: 640
+  context: 128
+  core_size: 384
+output:
+  nodata: -9999.0
+  compress: deflate
+confidence:
+  enabled: false
+  lr_threshold_px: 1.5
+  sigma_px: 1.0
+training:
+  crop_size: 256
+  batch_size: 1
+  epochs: 8
+  steps_per_epoch: 120
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  l2_kernel_regularizer: 0.00001
+  gradient_clip_norm: 5.0
+  seed: 20260807

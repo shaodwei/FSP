@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forest-surface-pipeline"
+version = "1.2.0"
+description = "Forest Surface Pipeline (FSP): Unified satellite stereo reconstruction and evaluation framework for forest canopy DSM retrieval"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.11"
+authors = [
+  {name = "Shaodong Wei"},
+  {name = "Weiwei Tan"},
+  {name = "Cailin Zhou"},
+  {name = "Tiangang Yin", email = "tiangang.yin.85@gmail.com"},
+]
+dependencies = [
+  "numpy>=1.24",
+  "scipy>=1.10",
+  "pandas>=2.0",
+  "pyyaml>=6.0",
+  "rasterio>=1.3",
+  "pyproj>=3.5",
+  "opencv-python-headless>=4.8",
+  "matplotlib>=3.7",
+  "rpcfast>=0.1",
+]
+
+[project.optional-dependencies]
+dl = ["torch>=2.1", "torchvision>=0.16", "timm==0.5.4", "omegaconf>=2.3", "einops>=0.7"]
+dev = ["pytest>=7.4"]
+
+[project.urls]
+Homepage = "https://github.com/shaodwei/FSP"
+Repository = "https://github.com/shaodwei/FSP"
+
+[project.scripts]
+fsp = "fsp_dsm.unified_cli:main"
+fsp-epipolar = "epipolar.cli:main"
+fsp-3d = "fsp3d.cli:main"
+fsp3d = "fsp3d.cli:main"
+fsp-dsm = "fsp_dsm.cli:main"
+fsp-eval = "fsp_dsm.evaluation.cli:main"
+
+[tool.setuptools]
+packages = [
+  "epipolar",
+  "fsp3d",
+  "fsp_dsm",
+  "fsp_dsm.evaluation",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "fsp3d/native/rpctri_turbo/python"]
+testpaths = ["tests"]
+addopts = "-q --import-mode=importlib"

@@ -1,0 +1,334 @@
+schema_version: '1.0'
+description: Configuration-specific SGM/MGM8 stereo matching settings from Table S1 (Wei et al., Remote
+  Sensing of Environment). Selected by equal-weight min-max normalized RMSE and W3R regret across 180
+  traditional settings and 49 DART solar sequences per forest-angle stratum, with 2,000-sequence bootstrap
+  stability evaluation.
+fixed_controls:
+  aggregation: 8-direction MGM
+  directions: 8
+  TSGM: 2
+  TSGM_ITER: 1
+  TSGM_FIX_OVERCOUNT: 1
+  input_format: float32
+  disparity_min: -128
+  disparity_max: 128
+  prefilter: none
+  truncDist: 64
+  subpixel: vfit
+  MEDIAN: 0
+  TESTLRRL: 1
+  TESTLRRL_TAU: 2
+  dsm_resolution_m: 1.0
+  dsm_cell_aggregation: mean
+reference_presets:
+  terrain_default:
+    measure: census
+    window: 5
+    P1: 8
+    P2: 32
+    description: Conventional terrain/urban SGM baseline (Census W=5, P1=8, P2=32)
+  serc_40deg_frozen:
+    measure: ncc
+    window: 5
+    P1: 16
+    P2: 256
+    dart_rmse_m: 2.45
+    dart_w3r_percent: 77.0
+    bootstrap_best_percent: 99.9
+    worldview_validation:
+      WV1_2017_full_overlap_6p50km2:
+        rmse_m: 7.05
+        w3r_percent: 43.5
+        terrain_default_rmse_m: 25.91
+        terrain_default_w3r_percent: 21.2
+      WV3_2022_full_overlap_7p91km2:
+        rmse_m: 3.88
+        w3r_percent: 56.2
+        terrain_default_rmse_m: 7.42
+        terrain_default_w3r_percent: 48.6
+    description: Frozen DART SERC 40 deg setting transferred unchanged to real WorldView-1 (37.83 deg)
+      and WorldView-3 (41.55 deg) stereo pairs
+forest_angle_recommendations:
+  GPNA:
+    forest_description: Open-canopy ponderosa pine (Pinus ponderosa) forest
+    angles_deg:
+      10:
+        satellite_geometry_analog: ~12 deg Pleiades
+        selected_fsp3d_parameters:
+          measure: ad
+          P1: 8
+          P2: 64
+        candidates:
+        - rank: 1
+          measure: ad
+          window: null
+          P1: 8
+          P2: 64
+          strict_mean_pareto: true
+          dart_rmse_m: 2.96
+          dart_w3r_percent: 75.48
+          bootstrap_best_percent: 97.9
+        - rank: 2
+          measure: ad
+          window: null
+          P1: 4
+          P2: 64
+          strict_mean_pareto: true
+          dart_rmse_m: 2.93
+          dart_w3r_percent: 75.21
+          bootstrap_best_percent: 0.0
+        - rank: 3
+          measure: ad
+          window: null
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 2.9
+          dart_w3r_percent: 75.1
+          bootstrap_best_percent: 0.0
+      20:
+        satellite_geometry_analog: ~22 deg ZY-3
+        selected_fsp3d_parameters:
+          measure: ad
+          P1: 8
+          P2: 128
+        candidates:
+        - rank: 1
+          measure: ad
+          window: null
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 3.83
+          dart_w3r_percent: 62.23
+          bootstrap_best_percent: 100.0
+        - rank: 2
+          measure: ad
+          window: null
+          P1: 16
+          P2: 128
+          strict_mean_pareto: false
+          dart_rmse_m: 3.91
+          dart_w3r_percent: 61.63
+          bootstrap_best_percent: 0.0
+        - rank: 3
+          measure: mi
+          window: null
+          P1: 4
+          P2: 32
+          strict_mean_pareto: false
+          dart_rmse_m: 4.32
+          dart_w3r_percent: 60.99
+          bootstrap_best_percent: 0.0
+      30:
+        satellite_geometry_analog: ~31 deg GF-7
+        selected_fsp3d_parameters:
+          measure: ncc
+          P1: 8
+          P2: 128
+          window: 3
+        candidates:
+        - rank: 1
+          measure: ncc
+          window: 3
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 6.17
+          dart_w3r_percent: 47.83
+          bootstrap_best_percent: 89.35
+        - rank: 2
+          measure: ad
+          window: null
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 5.4
+          dart_w3r_percent: 45.92
+          bootstrap_best_percent: 10.65
+        - rank: 3
+          measure: ad
+          window: null
+          P1: 16
+          P2: 128
+          strict_mean_pareto: false
+          dart_rmse_m: 5.75
+          dart_w3r_percent: 45.37
+          bootstrap_best_percent: 0.0
+      40:
+        satellite_geometry_analog: ~38-42 deg WorldView-1/3
+        selected_fsp3d_parameters:
+          measure: ad
+          P1: 16
+          P2: 256
+        candidates:
+        - rank: 1
+          measure: ad
+          window: null
+          P1: 16
+          P2: 256
+          strict_mean_pareto: true
+          dart_rmse_m: 7.05
+          dart_w3r_percent: 35.45
+          bootstrap_best_percent: 50.0
+        - rank: 2
+          measure: ncc
+          window: 5
+          P1: 16
+          P2: 256
+          strict_mean_pareto: true
+          dart_rmse_m: 8.22
+          dart_w3r_percent: 38.4
+          bootstrap_best_percent: 45.65
+        - rank: 3
+          measure: ncc
+          window: 3
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 7.94
+          dart_w3r_percent: 37.38
+          bootstrap_best_percent: 4.3
+  SERC:
+    forest_description: Closed-canopy mixed deciduous forest
+    angles_deg:
+      10:
+        satellite_geometry_analog: ~12 deg Pleiades
+        selected_fsp3d_parameters:
+          measure: ncc
+          P1: 8
+          P2: 128
+          window: 5
+        candidates:
+        - rank: 1
+          measure: ncc
+          window: 5
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 2.39
+          dart_w3r_percent: 81.1
+          bootstrap_best_percent: 94.0
+        - rank: 2
+          measure: ncc
+          window: 5
+          P1: 4
+          P2: 64
+          strict_mean_pareto: false
+          dart_rmse_m: 2.39
+          dart_w3r_percent: 81.01
+          bootstrap_best_percent: 5.15
+        - rank: 3
+          measure: ncc
+          window: 5
+          P1: 8
+          P2: 64
+          strict_mean_pareto: false
+          dart_rmse_m: 2.4
+          dart_w3r_percent: 80.95
+          bootstrap_best_percent: 0.0
+      20:
+        satellite_geometry_analog: ~22 deg ZY-3
+        selected_fsp3d_parameters:
+          measure: ncc
+          P1: 8
+          P2: 128
+          window: 3
+        candidates:
+        - rank: 1
+          measure: ncc
+          window: 3
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 2.18
+          dart_w3r_percent: 82.76
+          bootstrap_best_percent: 78.05
+        - rank: 2
+          measure: ncc
+          window: 3
+          P1: 16
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 2.2
+          dart_w3r_percent: 82.77
+          bootstrap_best_percent: 10.65
+        - rank: 3
+          measure: ncc
+          window: 3
+          P1: 16
+          P2: 256
+          strict_mean_pareto: true
+          dart_rmse_m: 2.28
+          dart_w3r_percent: 82.93
+          bootstrap_best_percent: 11.3
+      30:
+        satellite_geometry_analog: ~31 deg GF-7
+        selected_fsp3d_parameters:
+          measure: ncc
+          P1: 16
+          P2: 256
+          window: 5
+        candidates:
+        - rank: 1
+          measure: ncc
+          window: 5
+          P1: 16
+          P2: 256
+          strict_mean_pareto: true
+          dart_rmse_m: 2.41
+          dart_w3r_percent: 79.43
+          bootstrap_best_percent: 97.95
+        - rank: 2
+          measure: ncc
+          window: 3
+          P1: 8
+          P2: 128
+          strict_mean_pareto: true
+          dart_rmse_m: 2.26
+          dart_w3r_percent: 78.62
+          bootstrap_best_percent: 0.2
+        - rank: 3
+          measure: ncc
+          window: 5
+          P1: 8
+          P2: 128
+          strict_mean_pareto: false
+          dart_rmse_m: 2.3
+          dart_w3r_percent: 78.6
+          bootstrap_best_percent: 1.85
+      40:
+        satellite_geometry_analog: ~38-42 deg WorldView-1/3
+        selected_fsp3d_parameters:
+          measure: ncc
+          P1: 16
+          P2: 256
+          window: 5
+        candidates:
+        - rank: 1
+          measure: ncc
+          window: 5
+          P1: 16
+          P2: 256
+          strict_mean_pareto: true
+          dart_rmse_m: 2.45
+          dart_w3r_percent: 77.0
+          bootstrap_best_percent: 99.9
+        - rank: 2
+          measure: census
+          window: 11
+          P1: 4
+          P2: 64
+          strict_mean_pareto: false
+          dart_rmse_m: 2.54
+          dart_w3r_percent: 76.62
+          bootstrap_best_percent: 0.0
+        - rank: 3
+          measure: ncc
+          window: 7
+          P1: 16
+          P2: 256
+          strict_mean_pareto: false
+          dart_rmse_m: 2.52
+          dart_w3r_percent: 76.5
+          bootstrap_best_percent: 0.0

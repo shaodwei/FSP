@@ -1,0 +1,65 @@
+{
+  "experiment": "psmnet_us3d_pan1_native_signed128_scratch_2xa6000_full1024",
+  "seed": 20260814,
+  "data": {
+    "expected_counts": {"train": 3325, "val": 461, "test": 506},
+    "image_shape": [1024, 1024],
+    "image_dtype": "uint16",
+    "source_channels": 1,
+    "model_channels": 1,
+    "channel_adaptation": "none_native_single_band",
+    "disparity_definition": "x_left_minus_x_right",
+    "original_range": {"minimum_inclusive": -128, "maximum_exclusive": 128},
+    "invalid_value": -999.0,
+    "normalization": {"mode": "per_image_zscore"},
+    "training_crop": null,
+    "training_resolution": [1024, 1024],
+    "augmentation": {"probability": 0.0, "strength": 0.3}
+  },
+  "model": {
+    "architecture": "PSMNet-stackhourglass-native-pan-signed",
+    "input_channels": 1,
+    "cost_volume": "3d_concatenation_signed",
+    "network_target": "d_network_equals_d_us3d",
+    "min_disp": -128,
+    "max_disp": 128,
+    "disparity_hypotheses": 256,
+    "valid_iters": 1,
+    "mixed_precision": false,
+    "precision_dtype": "float32"
+  },
+  "training": {
+    "initialization": "random_scratch_only",
+    "pretrained_weights": "forbidden",
+    "batch_size_per_gpu": 1,
+    "gradient_accumulation": 1,
+    "effective_batch_size_two_gpus": 2,
+    "workers_per_gpu": 4,
+    "epochs": 80,
+    "minimum_epochs": 30,
+    "validation_every_epochs": 2,
+    "optimizer": "Adam",
+    "peak_learning_rate": 0.001,
+    "weight_decay": 0.0,
+    "one_cycle_pct_start": 0.05,
+    "stage_loss_weights": [0.5, 0.7, 1.0],
+    "gradient_clip_norm": 10.0,
+    "early_stop_validation_checks": 8,
+    "early_stop_min_delta_px": 0.005,
+    "amp": false,
+    "amp_initial_scale": 1.0,
+    "tf32": true,
+    "sync_batch_norm": true,
+    "freeze_batch_norm": false
+  },
+  "hardware": {
+    "required_gpu_count": 2,
+    "target": "NVIDIA_RTX_A6000_48GB",
+    "launcher": "torchrun_DDP_NCCL",
+    "cuda_visible_devices_default": "0,1"
+  },
+  "selection": {
+    "checkpoint": "lowest_full_validation_EPE",
+    "test_split_locked_until_selection": true
+  }
+}

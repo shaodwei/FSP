@@ -1,0 +1,13 @@
+name: igev-stereo
+channels: [pytorch, conda-forge]
+dependencies:
+  - python=3.8
+  - numpy=1.24
+  - pytorch=1.12.1
+  - torchvision=0.13.1
+  - cudatoolkit=11.6
+  - timm=0.5.4
+  - rasterio=1.3
+  - opencv
+  - scipy=1.9
+  - pyyaml

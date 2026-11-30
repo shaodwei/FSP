@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "name": "foundationstereo-official-vits",
+  "version": "2025.12.18+11-33-40",
+  "adapter": "adapter.py:Adapter",
+  "checkpoint": "weights/model.pt",
+  "checkpoint_sha256": "8d7850b9dc68d1366722a02a39745704b1db41471211be6abd93ef463727e6be",
+  "config": "config.json",
+  "conda_env": "fsp3d-base-foundationstereo",
+  "metadata": {
+    "architecture": "FoundationStereo-ViT-small",
+    "source_commit": "6e8806816b533e4d13ddbb95ffa907b797060a62",
+    "checkpoint_variant": "11-33-40",
+    "input": "single-band float32 replicated to RGB after model-only clipping",
+    "disparity": "x_left_minus_x_right",
+    "training_lifecycle": "official_zero_shot_checkpoint",
+    "valid_iters": 16,
+    "low_memory": true,
+    "default_tile_core": 0,
+    "default_tile_context": 416,
+    "license": "NVIDIA FoundationStereo License; research/non-commercial use only"
+  }
+}

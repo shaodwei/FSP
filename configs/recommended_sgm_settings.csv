@@ -1,0 +1,27 @@
+preset_id,role,forest_type,scene,convergence_angle_deg,rank,measure,measure_label,window_px,P1,P2,P2_P1_ratio,strict_mean_pareto,dart_rmse_m,dart_w3r_percent,bootstrap_best_percent,notes
+terrain_default,baseline_terrain_default,general_terrain_urban,ALL,any,0,census,Census,5,8,32,4,,,,,"Standard terrain/urban SGM baseline (Census W=5, P1=8, P2=32, 8-direction MGM)"
+serc_40deg_frozen_worldview,frozen_real_worldview_transfer,closed_canopy_deciduous,SERC,40,1,ncc,NCC,5,16,256,16,True,2.45,77.0,99.9,Frozen DART SERC 40 deg Rank-1 setting transferred unchanged to WorldView-1 (37.83 deg) and WorldView-3 (41.55 deg)
+gpna_10deg_rank1,selected_rank1,open_canopy_conifer,GPNA,10,1,ad,AD,,8,64,8,True,2.96,75.48,97.9,Selected Rank-1 setting for open-canopy GPNA at 10 deg convergence
+gpna_10deg_rank2,candidate_rank2,open_canopy_conifer,GPNA,10,2,ad,AD,,4,64,16,True,2.93,75.21,0.0,Table S1 Rank-2 candidate
+gpna_10deg_rank3,candidate_rank3,open_canopy_conifer,GPNA,10,3,ad,AD,,8,128,16,True,2.9,75.1,0.0,Table S1 Rank-3 candidate
+gpna_20deg_rank1,selected_rank1,open_canopy_conifer,GPNA,20,1,ad,AD,,8,128,16,True,3.83,62.23,100.0,Selected Rank-1 setting for open-canopy GPNA at 20 deg convergence
+gpna_20deg_rank2,candidate_rank2,open_canopy_conifer,GPNA,20,2,ad,AD,,16,128,8,False,3.91,61.63,0.0,Table S1 Rank-2 candidate (off strict mean Pareto front)
+gpna_20deg_rank3,candidate_rank3,open_canopy_conifer,GPNA,20,3,mi,MI,,4,32,8,False,4.32,60.99,0.0,Table S1 Rank-3 candidate (off strict mean Pareto front)
+gpna_30deg_rank1,selected_rank1,open_canopy_conifer,GPNA,30,1,ncc,NCC,3,8,128,16,True,6.17,47.83,89.35,Selected Rank-1 setting for open-canopy GPNA at 30 deg convergence
+gpna_30deg_rank2,candidate_rank2,open_canopy_conifer,GPNA,30,2,ad,AD,,8,128,16,True,5.4,45.92,10.65,Table S1 Rank-2 candidate
+gpna_30deg_rank3,candidate_rank3,open_canopy_conifer,GPNA,30,3,ad,AD,,16,128,8,False,5.75,45.37,0.0,Table S1 Rank-3 candidate (off strict mean Pareto front)
+gpna_40deg_rank1,selected_rank1,open_canopy_conifer,GPNA,40,1,ad,AD,,16,256,16,True,7.05,35.45,50.0,Selected Rank-1 setting for open-canopy GPNA at 40 deg convergence
+gpna_40deg_rank2,candidate_rank2,open_canopy_conifer,GPNA,40,2,ncc,NCC,5,16,256,16,True,8.22,38.4,45.65,Table S1 Rank-2 candidate
+gpna_40deg_rank3,candidate_rank3,open_canopy_conifer,GPNA,40,3,ncc,NCC,3,8,128,16,True,7.94,37.38,4.3,Table S1 Rank-3 candidate
+serc_10deg_rank1,selected_rank1,closed_canopy_deciduous,SERC,10,1,ncc,NCC,5,8,128,16,True,2.39,81.1,94.0,Selected Rank-1 setting for closed-canopy SERC at 10 deg convergence
+serc_10deg_rank2,candidate_rank2,closed_canopy_deciduous,SERC,10,2,ncc,NCC,5,4,64,16,False,2.39,81.01,5.15,Table S1 Rank-2 candidate (off strict mean Pareto front)
+serc_10deg_rank3,candidate_rank3,closed_canopy_deciduous,SERC,10,3,ncc,NCC,5,8,64,8,False,2.4,80.95,0.0,Table S1 Rank-3 candidate (off strict mean Pareto front)
+serc_20deg_rank1,selected_rank1,closed_canopy_deciduous,SERC,20,1,ncc,NCC,3,8,128,16,True,2.18,82.76,78.05,Selected Rank-1 setting for closed-canopy SERC at 20 deg convergence
+serc_20deg_rank2,candidate_rank2,closed_canopy_deciduous,SERC,20,2,ncc,NCC,3,16,128,8,True,2.2,82.77,10.65,Table S1 Rank-2 candidate
+serc_20deg_rank3,candidate_rank3,closed_canopy_deciduous,SERC,20,3,ncc,NCC,3,16,256,16,True,2.28,82.93,11.3,Table S1 Rank-3 candidate
+serc_30deg_rank1,selected_rank1,closed_canopy_deciduous,SERC,30,1,ncc,NCC,5,16,256,16,True,2.41,79.43,97.95,Selected Rank-1 setting for closed-canopy SERC at 30 deg convergence
+serc_30deg_rank2,candidate_rank2,closed_canopy_deciduous,SERC,30,2,ncc,NCC,3,8,128,16,True,2.26,78.62,0.2,Table S1 Rank-2 candidate
+serc_30deg_rank3,candidate_rank3,closed_canopy_deciduous,SERC,30,3,ncc,NCC,5,8,128,16,False,2.3,78.6,1.85,Table S1 Rank-3 candidate (off strict mean Pareto front)
+serc_40deg_rank1,selected_rank1,closed_canopy_deciduous,SERC,40,1,ncc,NCC,5,16,256,16,True,2.45,77.0,99.9,Selected Rank-1 setting for closed-canopy SERC at 40 deg convergence (carried unchanged to WorldView-1/3)
+serc_40deg_rank2,candidate_rank2,closed_canopy_deciduous,SERC,40,2,census,Census,11,4,64,16,False,2.54,76.62,0.0,Table S1 Rank-2 candidate (off strict mean Pareto front)
+serc_40deg_rank3,candidate_rank3,closed_canopy_deciduous,SERC,40,3,ncc,NCC,7,16,256,16,False,2.52,76.5,0.0,Table S1 Rank-3 candidate (off strict mean Pareto front)
