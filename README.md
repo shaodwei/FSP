@@ -156,7 +156,7 @@ FSP couples directly with [**FoScenes**](https://foscenes.3msi.net/) ([www.3msi.
 ```bibtex
 @article{wei2026fsp,
   title   = {Optimizing stereo matching for forest surface elevation retrieval using 3D radiative transfer modeling},
-  author  = {Wei, Shaodong and Tan, Weiwei and Zhou, Cailin and Yin, Tiangang},
+  author  = {Wei, Shaodong and Tan, Weiwei and Zhou, Cailin and Mkaouar, Ameni and Shean, David and Neigh, Christopher S.R. and Montesano, Paul M. and Chavanon, Eric and Wang, Yingjie and Qin, Rongjun and Yin, Tiangang},
   journal = {Remote Sensing of Environment},
   year    = {2026}
 }

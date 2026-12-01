@@ -19,17 +19,17 @@ keywords:
 authors:
   - family-names: Wei
     given-names: Shaodong
-    affiliation: "Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University"
+    affiliation: "Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University"
   - family-names: Tan
     given-names: Weiwei
-    affiliation: "Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University"
+    affiliation: "Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University"
   - family-names: Zhou
     given-names: Cailin
-    affiliation: "Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University"
+    affiliation: "Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University"
   - family-names: Yin
     given-names: Tiangang
     email: tiangang.yin.85@gmail.com
-    affiliation: "Department of Land Surveying and Geo-Informatics, The Hong Kong Polytechnic University"
+    affiliation: "Department of Land Surveying and Geospatial Science, The Hong Kong Polytechnic University"
 preferred-citation:
   type: article
   title: "Optimizing stereo matching for forest surface elevation retrieval using 3D radiative transfer modeling"
@@ -42,5 +42,19 @@ preferred-citation:
       given-names: Weiwei
     - family-names: Zhou
       given-names: Cailin
+    - family-names: Mkaouar
+      given-names: Ameni
+    - family-names: Shean
+      given-names: David
+    - family-names: Neigh
+      given-names: Christopher S.R.
+    - family-names: Montesano
+      given-names: Paul M.
+    - family-names: Chavanon
+      given-names: Eric
+    - family-names: Wang
+      given-names: Yingjie
+    - family-names: Qin
+      given-names: Rongjun
     - family-names: Yin
       given-names: Tiangang
